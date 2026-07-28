@@ -2,10 +2,13 @@ package com.veerla.Transfer_Service.client;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
-@FeignClient(name ="transaction-service",url ="${transaction.service.url}")
+import com.veerla.Transfer_Service.dto.TransactionRequest;
+
+@FeignClient(name = "TRANSACTION-SERVICE", path = "/api/transactions")
 public interface TransactionClient {
-    @PostMapping("/api/transactions")
-  void saveTransaction(TransactionRequest request);
 
+    @PostMapping("/user")
+    void saveTransaction(@RequestBody TransactionRequest request);
 }
